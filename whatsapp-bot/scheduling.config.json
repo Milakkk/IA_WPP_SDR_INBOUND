@@ -1,0 +1,6 @@
+{
+  "enabled": false,
+  "provider": "ics",
+  "timezone": "America/Sao_Paulo",
+  "defaultDurationMinutes": 30
+}

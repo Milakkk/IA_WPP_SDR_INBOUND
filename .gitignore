@@ -1,0 +1,93 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+venv3/
+env/
+ENV/
+.venv
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment
+.env
+.env.local
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# WhatsApp Web.js
+.wwebjs_auth/
+.wwebjs_cache/
+whatsapp-bot/auth_baileys/
+whatsapp-bot/exports/
+whatsapp-bot/baileys-runtime-state.json
+conversations.json
+conversations_state.json
+ai-service/conversations_state.json
+ai-service/conversations_state.json.tmp
+ai-service/leads_inbound/
+
+# Logs
+*.log
+*.err
+*.out
+*.pid
+wpp_*.log
+
+# Credentials
+*credentials.json
+*-credentials.json
+creds.json
+google_token.json
+
+# Excel temporários
+~$*.xlsx
+~$*.xls
+
+# Test results
+teste/node_modules/
+teste/*.json
+teste/*.xlsx
+teste/run_results.*
+
+# Internal and operational assets
+base de dados/
+fichas técnicas/
+OLD/
+_BACKUP_EMERGENCIA_28_01/
+reports/
+node-js/
+*.xlsx
+*.csv
+*.vcf
+*.opus
+*.mp4
+*.jpg
+*.jpeg
+*.png
+*.pdf
+plan*.md
+spec*.md
+PLANO_FINAL_ENTREGA.md
+RUNBOOK_OPERACIONAL.md
+
+# Conversations
+whatsapp-bot/conversations.json

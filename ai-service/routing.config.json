@@ -1,0 +1,185 @@
+{
+  "sectors": {
+    "industrial": {
+      "keywords": ["industrial", "indústria", "industria", "fábrica", "fabrica", "galpão", "galpao", "pátio", "patio", "estacionamento", "estacionamentos", "barracão", "barracao", "iluminação", "iluminacao", "bess", "solar", "fotovoltaico", "fotovoltaica", "usina solar", "energia solar", "painel solar", "painéis solares"],
+      "questions": [
+        "Qual a cidade?",
+        "Qual o nome da empresa?",
+        "É público ou privado?",
+        "Qual o tipo de lugar?",
+        "Já fez projeto luminotécnico?",
+        "Tamanho (m² / áreas principais)"
+      ]
+    },
+    "esportivo": {
+      "keywords": ["esportivo", "estádio", "estadio", "quadra", "ginásio", "ginasio", "arena", "clube esportivo", "clube de futebol", "campo de futebol", "campo", "campos", "tênis", "tenis", "futebol", "basquete", "vôlei", "volei", "piscina", "piscinas", "poliesportivo", "poliesportiva", "atletismo", "pista de corrida"],
+      "questions": [
+        "Qual a cidade?",
+        "Segmento (clube, prefeitura, privado)",
+        "Tipo de local (estádio, quadra, ginásio, arena, campo, piscina, etc)",
+        "Já tem projeto luminotécnico?",
+        "Dimensões e exigências de nível de iluminância"
+      ]
+    },
+    "cidades": {
+      "keywords": ["iluminação pública", "iluminacao publica", "via pública", "via publica", "rua", "ruas", "praça", "praca", "praças", "pracas", "avenida", "avenidas", "licitação", "licitacao", "ip", "iluminação de rua", "iluminação de via"],
+      "questions": [
+        "Qual a cidade?",
+        "CNPJ",
+        "Produto (Solar, Bateria, LED)",
+        "Localização",
+        "Existe projeto ou orçamento?"
+      ]
+    },
+    "grow": {
+      "keywords": ["grow", "cultivo", "muda", "mudas", "estufa", "casa de vegetação", "casa de vegetacao", "hortaliças", "hortalicas", "microverde"],
+      "questions": [
+        "Qual a cidade?",
+        "Tem estrutura de casa de vegetação ou estufa?",
+        "Cultivo (eucalipto, pinus, café, cana, microverde, hortaliças)",
+        "Precisa ser muda (sem cultivo)?"
+      ]
+    },
+    "usinas": {
+      "keywords": ["usina de investimento", "investimento em usina", "investir em usina", "investidor solar", "recebíveis mensais", "recebiveis mensais"],
+      "questions": [
+        "Qual o objetivo principal em construir uma usina fotovoltaica? (diminuir fatura de energia de determinada unidade consumidora? Gerar recebíveis mensais?)",
+        "Essa usina seria construída em uma área própria já existente? Se sim, seria um terreno ou telhado próprio?",
+        "Você é o titular desse terreno ou telhado?",
+        "Você já fez algum estudo similar anteriormente? Quando? Por que não avançou com a construção?",
+        "Você já possui o capital (dinheiro) para realizar essa obra? Se não, como pensa em consegui-lo?",
+        "Além de você, quem precisaria ser incluído no processo de decisão sobre fazer essa usina?",
+        "Qual a localidade do projeto?"
+      ]
+    }
+  },
+  "routing": {
+    "defaultSeller": {
+      "name": "Vendedor Default",
+      "email": "vendedor.default@exemplo.com",
+      "slack_user_id": null,
+      "salesforce_user_id": null,
+      "pipedrive_user_id": null,
+      "calendarId": "primary"
+    },
+    "rules": [
+      {
+        "seller": {
+          "name": "Seller Industrial A",
+          "email": "seller.industrial.a@example.com",
+          "slack_user_id": null,
+          "salesforce_user_id": null,
+          "pipedrive_user_id": null,
+          "calendarId": "primary"
+        },
+        "ddds": ["44", "45", "46", "18", "31", "32", "33", "35", "37", "38"],
+        "states": ["pr", "sp", "mg"],
+        "sectors": ["industrial"]
+      },
+      {
+        "seller": {
+          "name": "Seller Industrial B",
+          "email": "seller.industrial.b@example.com",
+          "slack_user_id": null,
+          "salesforce_user_id": null,
+          "pipedrive_user_id": null,
+          "calendarId": "primary"
+        },
+        "ddds": ["47", "48", "12", "19"],
+        "states": ["rs", "ro", "am"],
+        "sectors": ["industrial"]
+      },
+      {
+        "seller": {
+          "name": "Seller Industrial C",
+          "email": "seller.industrial.c@example.com",
+          "slack_user_id": null,
+          "salesforce_user_id": null,
+          "pipedrive_user_id": null,
+          "calendarId": "primary"
+        },
+        "ddds": ["42", "49", "15"],
+        "states": ["rj", "mt", "es"],
+        "sectors": ["industrial"]
+      },
+      {
+        "seller": {
+          "name": "Seller Industrial D",
+          "email": "seller.industrial.d@example.com",
+          "slack_user_id": null,
+          "salesforce_user_id": null,
+          "pipedrive_user_id": null,
+          "calendarId": "primary"
+        },
+        "ddds": ["43", "14", "16", "17", "34"],
+        "states": ["go", "ms"],
+        "sectors": ["industrial"]
+      },
+      {
+        "seller": {
+          "name": "Seller Sports",
+          "email": "seller.sports@example.com",
+          "slack_user_id": null,
+          "salesforce_user_id": null,
+          "pipedrive_user_id": null,
+          "calendarId": "primary"
+        },
+        "ddds": [],
+        "states": [],
+        "sectors": ["esportivo"]
+      },
+      {
+        "seller": {
+          "name": "Seller Public Sector",
+          "email": "seller.public@example.com",
+          "slack_user_id": null,
+          "salesforce_user_id": null,
+          "pipedrive_user_id": null,
+          "calendarId": "primary"
+        },
+        "ddds": [],
+        "states": [],
+        "sectors": ["cidades"]
+      },
+      {
+        "seller": {
+          "name": "Seller Grow",
+          "email": "seller.grow@example.com",
+          "slack_user_id": null,
+          "salesforce_user_id": null,
+          "pipedrive_user_id": null,
+          "calendarId": "primary"
+        },
+        "ddds": [],
+        "states": [],
+        "sectors": ["grow"]
+      },
+      {
+        "seller": {
+          "name": "Seller Solar Fund",
+          "email": "seller.investment@example.com",
+          "slack_user_id": null,
+          "salesforce_user_id": null,
+          "pipedrive_user_id": null,
+          "calendarId": "primary"
+        },
+        "ddds": [],
+        "states": [],
+        "sectors": ["usinas"]
+      },
+      {
+        "seller": {
+          "name": "Qualquer um dos 4",
+          "email": null,
+          "slack_user_id": null,
+          "salesforce_user_id": null,
+          "pipedrive_user_id": null,
+          "calendarId": "primary"
+        },
+        "ddds": ["41","11","13"],
+        "states": [""],
+        "sectors": ["industrial"]
+      }
+    ]
+  }
+}

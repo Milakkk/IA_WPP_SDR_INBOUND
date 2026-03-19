@@ -1,0 +1,9 @@
+node_modules/
+.wwebjs_auth/
+.wwebjs_cache/
+.engine.lock
+auth_baileys/
+exports/
+baileys-runtime-state.json
+.env
+google_token.json

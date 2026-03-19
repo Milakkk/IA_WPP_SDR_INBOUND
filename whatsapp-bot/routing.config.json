@@ -1,0 +1,31 @@
+{
+  "defaultSeller": {
+    "id": "vendedor_default",
+    "name": "Vendedor Default",
+    "whatsapp": "5511999999999",
+    "calendarId": "primary"
+  },
+  "rules": [
+    {
+      "sectors": ["comercial"],
+      "ddds": ["41"],
+      "states": ["pr"],
+      "seller": {
+        "id": "vendedor_pr",
+        "name": "Vendedor PR",
+        "whatsapp": "554199999999",
+        "calendarId": "primary"
+      }
+    },
+    {
+      "sectors": ["suporte"],
+      "states": ["sp"],
+      "seller": {
+        "id": "vendedor_sp",
+        "name": "Vendedor SP",
+        "whatsapp": "5511999999999",
+        "calendarId": "primary"
+      }
+    }
+  ]
+}

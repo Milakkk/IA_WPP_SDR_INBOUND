@@ -1,0 +1,35 @@
+{
+  "allowed_contacts": [],
+  "_comment": "Use a lista acima apenas em ambiente privado. Em publicacoes, mantenha vazia e preencha via .env local.",
+  "ai_service": {
+    "url": "http://127.0.0.1:18010",
+    "port": 18010
+  },
+  "whatsapp": {
+    "auto_greeting_on_ready": false,
+    "session_id": "default"
+  },
+  "salesforce": {
+    "username": "",
+    "password": "",
+    "security_token": "",
+    "api_version": "59.0",
+    "domain": "login"
+  },
+  "pipedrive": {
+    "api_token": "",
+    "base_url": "https://example.pipedrive.com"
+  },
+  "slack": {
+    "bot_token": "",
+    "webhook_url": ""
+  },
+  "google_calendar": {
+    "credentials_path": "",
+    "timezone": "America/Sao_Paulo"
+  },
+  "deepseek": {
+    "api_key": "",
+    "model": "deepseek-chat"
+  }
+}

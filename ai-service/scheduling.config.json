@@ -1,0 +1,25 @@
+{
+  "default": {
+    "calendarId": "seller-default@example.com",
+    "timezone": "America/Sao_Paulo",
+    "meetingDurationMinutes": 30,
+    "workStart": "08:00",
+    "workEnd": "17:30"
+  },
+  "industrial": {
+    "calendarId": "seller-industrial@example.com",
+    "timezone": "America/Sao_Paulo"
+  },
+  "sports": {
+    "calendarId": "seller-sports@example.com",
+    "timezone": "America/Sao_Paulo"
+  },
+  "public": {
+    "calendarId": "seller-public@example.com",
+    "timezone": "America/Sao_Paulo"
+  },
+  "grow": {
+    "calendarId": "seller-grow@example.com",
+    "timezone": "America/Sao_Paulo"
+  }
+}

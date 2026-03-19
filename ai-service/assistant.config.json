@@ -1,0 +1,103 @@
+{
+  "sectors": {
+    "industrial": {
+      "description": "Iluminação industrial e para pátios e estacionamentos, também incluindo solar e BESS",
+      "crm_target": "salesforce",
+      "extraction_fields": [
+        {"key": "empresa", "prompt": "Qual o nome da empresa?"},
+        {"key": "segmento_empresa", "prompt": "Qual o segmento da empresa?"},
+        {"key": "tipo_cliente", "prompt": "Cliente é público ou privado?"},
+        {"key": "tipo_lugar", "prompt": "Qual o tipo de lugar/instalação?"},
+        {"key": "projeto_luminotecnico", "prompt": "Já existe projeto luminotécnico?"},
+        {"key": "tamanho", "prompt": "Qual o tamanho (m², setores, etc.)?"},
+        {"key": "produto", "prompt": "Produto de interesse: Solar, Bateria (BESS) ou LED?"}
+      ],
+      "slack_notify": true
+    },
+    "esportivo": {
+      "description": "Iluminação esportiva de alta eficiência, presente em vários estádios e ginásios no Brasil",
+      "crm_target": "salesforce",
+      "extraction_fields": [
+        {"key": "local", "prompt": "Qual o local (estádio, ginásio, arena)?"},
+        {"key": "tem_verba", "prompt": "Há verba aprovada?"},
+        {"key": "produto_iluminacao", "prompt": "Se for iluminação, qual o tipo de obra? (retrofit, expansão, etc.)"},
+        {"key": "produto", "prompt": "Produto de interesse: LED/Solar/BESS?"}
+      ],
+      "slack_notify": true
+    },
+    "cidades": {
+      "description": "Inclui todos os produtos (LED, Solar, BESS, Grow) para o contexto de licitações (órgão público)",
+      "crm_target": "pipedrive",
+      "extraction_fields": [
+        {"key": "produto", "prompt": "Produto: Solar, Bateria, LED ou Grow?"},
+        {"key": "localizacao", "prompt": "Qual a localização/município?"},
+        {"key": "tem_projeto_orcamento", "prompt": "Já existe projeto ou orçamento?"}
+      ],
+      "slack_notify": true
+    },
+    "grow": {
+      "description": "Iluminação para cultivo de mudas, casa de vegetação e estufas",
+      "crm_target": "salesforce",
+      "extraction_fields": [
+        {"key": "estrutura", "prompt": "Há casa de vegetação/estufa?"},
+        {"key": "cultivo", "prompt": "Qual cultivo? (eucalipto, pinus, café, cana, microverde, hortaliças)"},
+        {"key": "muda_sem_cultivo", "prompt": "Precisa ser muda (sem cultivo)?"}
+      ],
+      "slack_notify": true
+    },
+    "usinas": {
+      "description": "Usinas fotovoltaicas para investimento, com foco em qualificação financeira e viabilidade da área",
+      "crm_target": "salesforce",
+      "extraction_fields": [
+        {"key": "objetivo_projeto", "prompt": "Qual o objetivo principal em construir uma usina fotovoltaica? (diminuir fatura de energia de determinada unidade consumidora? Gerar recebíveis mensais?)"},
+        {"key": "tipo_area", "prompt": "Essa usina seria construída em uma área própria já existente? Se sim, seria um terreno ou telhado próprio?"},
+        {"key": "titular_area", "prompt": "Você é o titular desse terreno ou telhado?"},
+        {"key": "estudo_anterior", "prompt": "Você já fez algum estudo similar anteriormente? Quando? Por que não avançou com a construção?"},
+        {"key": "capital_proprio_ou_externo", "prompt": "Você já possui o capital (dinheiro) para realizar essa obra? Se não, como pensa em consegui-lo?"},
+        {"key": "decisores_projeto", "prompt": "Além de você, quem precisaria ser incluído no processo de decisão sobre fazer essa usina?"},
+        {"key": "localidade", "prompt": "Qual a localidade do projeto?"}
+      ],
+      "slack_notify": true
+    }
+  },
+  "routing": {
+    "resolve_sector_rules": [
+      {"keywords": ["estádio", "arena", "alto potência"], "sector": "esportivo"},
+      {"keywords": ["licitação", "prefeitura", "município", "cidade"], "sector": "cidades"},
+      {"keywords": ["estufa", "casa de vegetação", "cultivo", "grow", "hortaliças", "café", "eucalipto", "pinus"], "sector": "grow"},
+      {"keywords": ["usina de investimento", "investimento em usina", "investir em usina", "recebíveis mensais", "recebiveis mensais", "investidor solar"], "sector": "usinas"},
+      {"keywords": ["industrial", "galpão", "BESS", "solar"], "sector": "industrial"}
+    ],
+    "assign": {
+      "strategy": "ddd_and_state",
+      "fallback": "any4_round_robin"
+    }
+  },
+  "calendar": {
+    "provider": "google",
+    "timezone": "America/Sao_Paulo",
+    "work_hours": {"start": "09:00", "end": "18:00"},
+    "slot_step_min": 30,
+    "default_duration_min": 30,
+    "freebusy_max_days_ahead": 14,
+    "impersonation": "per_seller_email"
+  },
+  "slack": {
+    "notify_method": "dm",
+    "id_type": "user_or_dm",
+    "templates": {
+      "lead_created": "Novo lead ({sector}) para {seller_name}: {summary}",
+      "meeting_scheduled": "Reunião agendada: {date} {time} ({duration} min) – {title}"
+    }
+  },
+  "crm": {
+    "salesforce": {
+      "fields_minimum": ["Company", "LastName", "Email", "Phone", "LeadSource", "Description"],
+      "owner_field": "salesforce_user_id"
+    },
+    "pipedrive": {
+      "fields_minimum": ["title", "person_id", "value", "currency"],
+      "owner_field": "pipedrive_user_id"
+    }
+  }
+}
